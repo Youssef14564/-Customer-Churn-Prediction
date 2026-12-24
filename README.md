@@ -1,8 +1,10 @@
 # Customer Churn Prediction — Orange Telecom Churn
 
-An end-to-end machine learning pipeline and interactive **Streamlit** application that predicts telecom subscriber churn risk, explains customer-level churn drivers, and recommends targeted retention actions using the **Orange Telecom Churn** dataset.
+An end-to-end machine learning pipeline and interactive **Streamlit** application that predicts telecom subscriber churn risk for individual customers. The application displays churn probability, prediction confidence, risk tiers, and the main risk and protective factors using the **Orange Telecom Churn** dataset.
 
 Developed in compliance with the **Route AI/ML Final Projects** specification (**Section 3.3 — Customer Churn Prediction**, *Difficulty: Medium*).
+
+**Live Application:** [Orange Telecom Customer Churn Predictor](https://telecom-churn-predictor2026.streamlit.app/)
 
 ---
 
@@ -37,7 +39,7 @@ This project addresses both challenges through a leak-free machine learning pipe
 3. **Leak-Free Preprocessing (`model/preprocess.py`):** Encapsulate type normalization, stateless feature engineering (`OrangeChurnFeatureEngineer`), median/mode imputation, `StandardScaler`, and `OneHotEncoder(handle_unknown="ignore")` inside a unified pipeline fitted strictly on training folds.
 4. **Model Benchmarking, Tuning & Threshold Calibration:** Compare 9 pipelines across Logistic Regression, Random Forest, HistGradientBoosting, and XGBoost with class weighting and in-fold `SMOTE`; tune `XGBoost + SMOTE` via 5-fold stratified `RandomizedSearchCV`; calibrate the operating probability threshold (`0.51`) using out-of-fold predictions (`cross_val_predict`).
 5. **Hold-Out Evaluation & Artifact Export:** Evaluate once on `data/churn-bigml-20.csv` and export `model/artifacts/churn_pipeline.joblib` and `model/artifacts/model_metadata.json`.
-6. **Interactive Inference (`model/predict.py` & `app.py`):** Serve real-time single-customer and batch CSV predictions with calibrated probabilities, risk tiers, tariff billing estimates, and retention recommendations.
+6. **Interactive Inference (`model/predict.py` & `app.py`):** Provide a simple Streamlit interface for single-customer churn prediction. Users enter customer information through a form and receive a churn prediction, churn probability, prediction confidence, risk tier, and risk/protective factors.
 
 ---
 
@@ -46,8 +48,8 @@ This project addresses both challenges through a leak-free machine learning pipe
 - **Language:** Python 3.11+
 - **Machine Learning & Imbalance Handling:** `scikit-learn`, `imbalanced-learn` (`SMOTE`, `ImbPipeline`), `xgboost`
 - **Data Manipulation & Serialization:** `pandas`, `numpy`, `joblib`
-- **Web Application & Interactive Charts:** `streamlit`
-- **Notebook Experimentation & Plotting:** `jupyter`, `matplotlib`, `seaborn`
+- **Web Application:** `streamlit`
+- **Notebook Experimentation & Visualization:** `jupyter`, `matplotlib`, `seaborn`
 
 ---
 
@@ -64,9 +66,13 @@ This project addresses both challenges through a leak-free machine learning pipe
 
 ## Application Features (`app.py`)
 
-1. **Single Customer Prediction:** Interactive charge-free subscriber form, one-click preset profiles, adjustable sidebar decision threshold, horizontal probability gauge, implied monthly bill calculator, risk/protective driver breakdown, and actionable retention playbook.
-2. **Batch CSV Prediction:** Upload 14-column or raw 19/20-column Orange Telecom CSV files (or preview with 30 hold-out records), filter by risk tier, inspect monthly billings at risk, and download scored CSV results.
-3. **Model Performance & Insights:** View hold-out KPI metrics, interactive ROC and Precision-Recall curves, permutation feature importance, confusion matrix, and 5-fold cross-validation benchmark results.
+The Streamlit application provides a focused single-customer prediction experience.
+
+1. **Single Customer Prediction:** An interactive form that allows users to enter the 14 required customer features, including account information, service plans, usage statistics, and customer service calls.
+2. **Churn Prediction:** Predict whether an individual customer is likely to churn or remain with the telecom service.
+3. **Prediction Insights:** Display the predicted class, churn probability, prediction confidence, risk tier, and the main risk and protective factors associated with the customer.
+
+The application focuses on essential single-customer inference without additional dashboards, batch upload functionality, or interactive model-performance visualizations.
 
 ---
 
@@ -74,20 +80,20 @@ This project addresses both challenges through a leak-free machine learning pipe
 
 ```plaintext
 project_root/
-├── app.py                                    # Streamlit interactive application entrypoint
+├── app.py                                    # Streamlit single-customer prediction application
 ├── model/
 │   ├── __init__.py                           # Package exports
-│   ├── predict.py                            # Cached artifact loader & inference(data) API
-│   ├── preprocess.py                         # Shared leak-free feature engineering & ColumnTransformer
+│   ├── predict.py                            # Artifact loader & inference(data) API
+│   ├── preprocess.py                         # Shared leak-free feature engineering & preprocessing
 │   └── artifacts/
-│       ├── churn_pipeline.joblib             # End-to-end fitted ImbPipeline (XGBoost + SMOTE)
+│       ├── churn_pipeline.joblib             # End-to-end fitted ML pipeline
 │       └── model_metadata.json               # Calibrated threshold, feature ranges & evaluation metrics
 ├── notebook/
-│   └── customer_churn_prediction.ipynb       # Executed 7-section experimental notebook (Section 2.1)
+│   └── customer_churn_prediction.ipynb       # Executed experimental notebook (Section 2.1)
 ├── data/
-│   ├── churn-bigml-80.csv                    # 80% training & cross-validation dataset (2,666 rows)
-│   └── churn-bigml-20.csv                    # 20% unseen hold-out test dataset (667 rows)
-├── requirements.txt                          # Runtime Python dependencies for app & inference
+│   ├── churn-bigml-80.csv                    # Training & cross-validation dataset (2,666 rows)
+│   └── churn-bigml-20.csv                    # Final hold-out test dataset (667 rows)
+├── requirements.txt                          # Python dependencies
 ├── README.md                                 # Project documentation & setup guide
 ├── CONTRIBUTIONS.md                          # Individual contributor documentation (Section 2.5)
 └── .gitignore                                # Git exclusion rules
@@ -107,6 +113,7 @@ cd <repo-folder>
 ### 2. Create and activate a virtual environment (`.venv`)
 
 **Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -114,6 +121,7 @@ python -m pip install --upgrade pip
 ```
 
 **macOS / Linux:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -127,7 +135,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The application opens locally at `http://localhost:8501`.
+The application opens locally at:
+
+`http://localhost:8501`
 
 ### 4. (Optional) Re-run the Jupyter Notebook
 
@@ -139,6 +149,8 @@ jupyter notebook notebook/customer_churn_prediction.ipynb
 ```
 
 ### 5. Programmatic Python Inference (`model/predict.py`)
+
+The prediction module can also be used independently of the Streamlit interface.
 
 ```python
 from model.predict import inference
@@ -161,14 +173,19 @@ sample_subscriber = {
 }
 
 result = inference(sample_subscriber)
+
 print(result["label"], result["churn_probability"], result["risk_tier"])
 ```
 
 ---
 
-## Deployment on Streamlit Cloud (Section 2.4)
+## Deployment on Streamlit Community Cloud
 
-- **Deployed App URL:** *Not yet deployed to a public URL. Once pushed to a public GitHub repository, connect the repo at [share.streamlit.io](https://share.streamlit.io) with `app.py` as the Main file path.*
+The application has been deployed using **Streamlit Community Cloud** and is publicly accessible.
+
+- **Live Application:** [https://telecom-churn-predictor2026.streamlit.app/](https://telecom-churn-predictor2026.streamlit.app/)
+- **Application Entry Point:** `app.py`
+- **Deployment Platform:** [Streamlit Community Cloud](https://streamlit.io/cloud)
 
 ---
 
