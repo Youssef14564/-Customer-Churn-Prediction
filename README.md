@@ -46,7 +46,7 @@ This project addresses both challenges through a leak-free machine learning pipe
 - **Language:** Python 3.11+
 - **Machine Learning & Imbalance Handling:** `scikit-learn`, `imbalanced-learn` (`SMOTE`, `ImbPipeline`), `xgboost`
 - **Data Manipulation & Serialization:** `pandas`, `numpy`, `joblib`
-- **Web Application & Interactive Charts:** `streamlit`, `altair`
+- **Web Application & Interactive Charts:** `streamlit`
 - **Notebook Experimentation & Plotting:** `jupyter`, `matplotlib`, `seaborn`
 
 ---
