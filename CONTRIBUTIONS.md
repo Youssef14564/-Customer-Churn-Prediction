@@ -2,7 +2,7 @@
 
 According to **Section 1.1**, **Section 2.5**, and **Section 3.3** of the *Route AI/ML Final Projects* specification, **Customer Churn Prediction** is classified as a **Medium-difficulty** project, with a recommended team size of 2–3 members.
 
-This project was independently developed and completed by **one contributor**, who was responsible for the entire machine learning development lifecycle, including data preparation, feature engineering, model development, evaluation, application engineering, testing, and documentation.
+This project was independently developed and completed by **one contributor**, who was responsible for the entire machine learning development lifecycle, including data preparation, feature engineering, model development, evaluation, application engineering, testing, deployment, and documentation.
 
 ---
 
@@ -10,7 +10,7 @@ This project was independently developed and completed by **one contributor**, w
 
 | Contributor | Role | Core Responsibilities |
 | :--- | :--- | :--- |
-| **Sole Contributor** | **Full-Stack Machine Learning Engineer** | Dataset curation, exploratory data analysis, feature engineering, preprocessing architecture, model development, imbalance handling, cross-validation, hyperparameter and threshold optimization, model evaluation, artifact export, Streamlit application development, testing, and repository documentation. |
+| **Sole Contributor** | **Machine Learning Engineer** | Dataset curation, exploratory data analysis, feature engineering, preprocessing architecture, model development, imbalance handling, cross-validation, hyperparameter and threshold optimization, model evaluation, artifact export, Streamlit application development, deployment, testing, and repository documentation. |
 
 ---
 
@@ -38,25 +38,38 @@ This project was independently developed and completed by **one contributor**, w
 
 - **Final Model Evaluation:** Implemented the final evaluation in Sections 6–7 of the notebook using the independent hold-out dataset (`churn-bigml-20.csv`). Evaluated model performance using Accuracy, Precision, Recall, F1-Score, PR-AUC, ROC-AUC, and Balanced Accuracy. Generated confusion matrix, ROC curve, Precision-Recall curve, and permutation feature importance visualizations.
 
-- **Model Export & Serialization:** Exported the trained machine learning pipeline and evaluation metadata into reusable production artifacts: `churn_pipeline.joblib` and `model_metadata.json`.
+- **Model Export & Serialization:** Exported the trained machine learning pipeline and evaluation metadata into reusable artifacts: `churn_pipeline.joblib` and `model_metadata.json`.
 
-### 3. Application Engineering & Deployment Preparation
+### 3. Application Engineering & Deployment
 
-- **Production Inference Module (`model/predict.py`):** Developed the model inference module, implementing cached artifact loading through `load_artifacts` and the `inference(data)` entry point. Supported both single-customer inputs (dictionaries and pandas Series) and batch predictions using pandas DataFrames. Added risk classification, customer-specific risk and protective explanations, and retention recommendations.
+- **Production Inference Module (`model/predict.py`):** Developed the model inference module, implementing artifact loading through `load_artifacts` and the `inference(data)` entry point. Supported single-customer inputs using dictionaries, pandas Series, and batch predictions using pandas DataFrames. Implemented risk classification and customer-specific risk and protective explanations.
 
-- **Interactive Streamlit Application (`app.py`):** Independently designed and implemented a three-view Streamlit application:
-  - **Single Customer Prediction:** Interactive customer information input, predefined customer examples, and individual churn predictions.
-  - **Batch CSV Prediction:** CSV file upload, batch inference, and downloadable prediction results.
-  - **Model Performance & Insights:** Interactive model performance visualizations and evaluation insights.
+- **Streamlit Application Development (`app.py`):** Independently designed and implemented a focused Streamlit application for single-customer churn prediction. The application provides:
+  - **Customer Input Form:** Collects the 14 required customer features, including account information, service plans, usage statistics, and customer service calls.
+  - **Churn Prediction:** Uses the exported machine learning pipeline to predict whether an individual customer is likely to churn.
+  - **Prediction Insights:** Displays the predicted class, churn probability, prediction confidence, and risk tier.
+  - **Risk & Protective Factors:** Presents the main customer characteristics contributing to churn risk or indicating lower risk.
 
-- **Application Features:** Implemented customer input controls, live decision-threshold sensitivity adjustment, batch prediction functionality, and interactive Altair visualizations.
+- **Application Simplification:** Focused the final application on essential single-customer inference, removing unnecessary dashboards, batch-upload functionality, interactive charts, and additional interface controls to keep the application simple and aligned with the project requirements.
 
-- **Quality Assurance & Testing:** Verified numerical consistency between the exported notebook artifacts and `model.predict.inference`. Also performed end-to-end application testing using `streamlit.testing.v1.AppTest`.
+- **Quality Assurance & Testing:** Verified the inference workflow and application integration with the exported model artifacts. Performed application testing to check customer input handling, model prediction, and displayed prediction results.
 
-- **Repository Packaging & Documentation:** Created and maintained `requirements.txt`, `.gitignore`, `README.md`, and `CONTRIBUTIONS.md`, ensuring that the project includes its required source code, dependencies, usage instructions, and documentation.
+- **Streamlit Cloud Deployment:** Deployed the application using **Streamlit Community Cloud**, making the customer churn prediction interface publicly accessible.
+
+  **Live Application:** [Orange Telecom Customer Churn Predictor](https://telecom-churn-predictor2026.streamlit.app/)
+
+### 4. Repository Packaging & Documentation
+
+- **Project Documentation:** Created and maintained `README.md` and `CONTRIBUTIONS.md`, documenting the project workflow, dataset, model evaluation, application functionality, setup instructions, and individual responsibilities.
+
+- **Dependency Management:** Maintained `requirements.txt` to specify the Python libraries required for the project.
+
+- **Version Control & Repository Organization:** Organized the project source code, notebook, datasets, model artifacts, and supporting documentation in the GitHub repository.
 
 ---
 
 ## Project Ownership Statement
 
-The entire project was independently developed and implemented by **one contributor**, without dividing responsibilities among multiple team members. All stages, from initial dataset exploration and machine learning experimentation to application development, testing, and final documentation, were completed as individual work.
+The entire project was independently developed and implemented by **one contributor**, without dividing responsibilities among multiple team members. All stages, from initial dataset exploration and machine learning experimentation to model development, application engineering, deployment, testing, and final documentation, were completed as individual work.
+
+**Live Application:** [https://telecom-churn-predictor2026.streamlit.app/](https://telecom-churn-predictor2026.streamlit.app/)
