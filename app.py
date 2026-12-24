@@ -1,7 +1,5 @@
 from __future__ import annotations
-
 import streamlit as st
-
 from model.predict import inference, load_artifacts
 from model.preprocess import VALID_AREA_CODES
 
